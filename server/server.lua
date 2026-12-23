@@ -278,7 +278,7 @@ local function ScanServerPeds(force)
 	ServerPedsCache = peds
 	LastServerPedsScan = now
 
-	print(('^2[spooni_spooner]^7 Detectados %d peds/metapeds dos resources ativos.'):format(#peds))
+	print(('^2[%s]^7 Detectados %d peds/metapeds dos resources ativos.'):format(GetCurrentResourceName(), #peds))
 	return peds
 end
 

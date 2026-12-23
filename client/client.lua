@@ -1953,6 +1953,7 @@ function GetFavourites()
 end
 
 RegisterNUICallback('init', function(data, cb)
+    ForgePedMigrateLegacyStorage(false)
 	local bones
 
 	if Config.isRDR then
@@ -3610,7 +3611,7 @@ function MigrateOldSavedDbs()
 		local kvp = FindKvp(handle)
 
 		if kvp then
-			if kvp ~= 'favourites' and string.sub(kvp, 1, 3) ~= 'DB_' and not GetResourceKvpString('DB_' .. kvp) then
+			if kvp ~= 'favourites' and kvp ~= 'forgeped_migration_v1' and string.sub(kvp, 1, 3) ~= 'DB_' and not GetResourceKvpString('DB_' .. kvp) then
 				SetResourceKvp('DB_' .. kvp, GetResourceKvpString(kvp))
 				print('Migrated old DB: ' .. kvp)
 				DeleteResourceKvp(kvp)

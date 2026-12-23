@@ -15,21 +15,21 @@ pasta-do-download-main
 Antes de colocar no servidor, renomeie a pasta para:
 
 ```txt
-spooni_spooner
+forgeped_spooner
 ```
 
-O resource precisa manter exatamente esse nome para funcionar corretamente.
+O nome oficial desta edição é forgeped_spooner. Ao substituir a pasta antiga, não inicie as duas versões juntas.
 
 Exemplo correto:
 
 ```txt
-resources/[scripts]/spooni_spooner
+resources/[scripts]/forgeped_spooner
 ```
 
 No `server.cfg`, use:
 
 ```cfg
-ensure spooni_spooner
+ensure forgeped_spooner
 ```
 
 ## Informacoes
@@ -100,19 +100,19 @@ spooner_rescan_peds
 ## Instalacao
 
 1. Baixe o resource.
-2. Renomeie a pasta baixada para `spooni_spooner`.
-3. Coloque a pasta `spooni_spooner` dentro da sua pasta `resources`.
+2. Renomeie a pasta baixada para `forgeped_spooner`.
+3. Coloque a pasta `forgeped_spooner` dentro da sua pasta `resources`.
 4. Garanta que a dependencia `uiprompt` esteja instalada.
 5. Adicione no seu `server.cfg`:
 
 ```cfg
-ensure spooni_spooner
+ensure forgeped_spooner
 ```
 
 6. Adicione tambem as permissoes:
 
 ```cfg
-exec @spooni_spooner/permissions.cfg
+exec @forgeped_spooner/permissions.cfg
 ```
 
 Ou configure manualmente:
@@ -221,3 +221,12 @@ A ForgePed Studio realizou apenas modificacoes, ajustes, organizacao e adicao de
 Este e um resource gratuito da ForgePed Studio.
 
 Para suporte técnico desta edição, abra um ticket no [Discord oficial da ForgePed Studio](https://discord.gg/E5y3RYgJvN).
+
+
+## Migração do nome do resource
+
+O ZIP ForgePed contém a pasta forgeped_spooner. Pare a versão antiga antes de iniciar a nova e altere o ensure e exec no server.cfg. Os comandos e permissões existentes spooner.* foram mantidos.
+
+Antes da troca, exporte os projetos importantes pelo menu J > Importar/Exportar > Spooner Backup. Na primeira inicialização da NUI, a edição ForgePed tenta copiar os projetos DB_ e os favoritos locais dos resources antigos spooni_spooner e spooner para o namespace novo, sem excluir ou sobrescrever dados. A migração automática depende da disponibilidade dos métodos KVP externos no cliente RedM; se necessário, use o backup exportado para importar os projetos na nova edição. Não remova backups ou o resource antigo até confirmar os seus projetos.
+
+Para repetir a tentativa manualmente, use forgeped_spooner_migrate no console do cliente. Isso copia somente registros ausentes; pode importar novamente projetos que foram excluídos no namespace novo.

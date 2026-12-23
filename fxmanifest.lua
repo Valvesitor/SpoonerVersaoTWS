@@ -12,7 +12,6 @@ files {
 	'ui/*.css',
 	'ui/*.js',
 	'ui/img/*.svg',
-	'ui/img/*.svg',
 	'ui/fonts/*.ttf',
 	'ui/gizmo/*.js',
 	'ui/gizmo/*.css',
@@ -28,6 +27,7 @@ client_scripts {
 	'@uiprompt/uiprompt.lua',
 	'client/slaxml.lua',
 	'client/gizmo.lua',
+  'client/migration.lua',
 	'client/client.lua',
 	'data/rdr3/*.lua',
 }

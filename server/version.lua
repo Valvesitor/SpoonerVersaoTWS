@@ -33,21 +33,21 @@ Citizen.CreateThread(function()
         
         if tonumber(version) == tonumber(data.version) then
             if isMapping == true then
-                print('^3' .. resourcename .. ' ^2is up to date!^0')
+                print('^3' .. resourcename .. ' ^2Base Spooni atualizada!^0')
             else
-                print('^4' .. resourcename .. ' ^2is up to date!^0')
+                print('^4' .. resourcename .. ' ^2Base Spooni atualizada!^0')
             end
         else
             if isMapping == true then
-                print('^3' .. resourcename .. ' ^8VERSION MISMATCH!^0')
+                print('^3' .. resourcename .. ' ^3Há diferença na versão da base Spooni (consulte atualizações ForgePed).^0')
             else
-                print('^4' .. resourcename .. ' ^8VERSION MISMATCH!^0')
+                print('^4' .. resourcename .. ' ^3Há diferença na versão da base Spooni (consulte atualizações ForgePed).^0')
             end
             print('^8Current: ^3' .. version .. '^8 ^3|^8 Latest: ^3' .. data.version .. '^0')
             if escrow == true then
                 print('^8Download: ^3https://keymaster.fivem.net^0')
             else
-                print('^8Download: ^3https://github.com/Spooni-Development/' .. resourcename .. '^0')
+                print('^8Base original: ^3https://github.com/Spooni-Development/spooni_spooner^0')
             end
         end
     end, 'GET')
