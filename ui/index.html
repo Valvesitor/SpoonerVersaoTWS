@@ -4,7 +4,7 @@
 		<title>ForgePed Studio | Spooner</title>
 		<link rel="stylesheet" href="style.css?v=5-forgeped">
 		<link rel="stylesheet" href="rdr3.css">
-		<link rel="stylesheet" href="forgeped.css?v=5">
+		<link rel="stylesheet" href="forgeped.css?v=6">
 		<script src="script.js"></script>
 	</head>
 	<body>
@@ -13,9 +13,9 @@
 		<div id="root"></div>
 		<script type="module" crossorigin src="./gizmo/index-Cz3nLCWQ.js"></script>
 		<div id="hud">
-			<div id="forgeped-brand" aria-label="ForgePed Studio Spooner"><img src="./img/forgeped-logo.svg" alt=""><div><div class="fp-brand-name">FORGEPED STUDIO</div><div class="fp-brand-product">SPOONER <span>V5</span></div><div class="fp-brand-caption">EDITOR DE ENTIDADES</div></div></div>
+			<div id="forgeped-brand" aria-label="ForgePed Studio Spooner"><img src="./img/forgeped-logo.svg" alt=""><div><div class="fp-brand-name">FORGEPED STUDIO</div><div class="fp-brand-product">SPOONER <span>V5</span></div><div class="fp-brand-caption">EDITOR DE ENTIDADES</div></div><span class="fp-live"><i></i> EDITOR</span></div>
 			<div id="crosshair" class="inactive">+</div>
-			<div id="info">
+			<div id="info"><div class="fp-hud-label">FERRAMENTAS <span>●</span></div>
 				<div id="entity-info"><span id="entity-type"></span>: <span id="entity-id"></span> (<span id="model-name"></span>) <span id="entity-net-id"></span></div>
 				<div id="spawn-info">Criar: <span id="spawn-id"></span></div>
 				<div><span style="font-weight: bold;">Velocidade: </span><span id="speed"></span></div>
@@ -132,7 +132,7 @@
 					</div>
 				</div>
 			</div>
-			<div id="cam-cursor-info">
+			<div id="cam-cursor-info"><div class="fp-hud-label">COORDENADAS <span>XYZ</span></div>
 				<div id="cam-info">
 					<div><span style="font-weight: bold;">Câmara:</span></div>
 					<div>X: <span id="cam-x"></span></div>
@@ -149,24 +149,24 @@
 			</div>
 		</div>
 		<div id="spawn-menu" class="menu" data-panel-title="Criar entidade">
-			<div id="spawn-categories">
+			<p class="fp-panel-intro">Escolha o que deseja adicionar ao cenário.</p><div id="spawn-categories">
 				<div class="spawn-category">
-					<button id="spawn-menu-peds">Peds</button>
+					<button id="spawn-menu-peds" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M8 21v-4m8 4v-4"/></svg></span><span class="fp-card-title">Personagens</span><small>Peds e NPCs</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 				<div class="spawn-category">
-					<button id="spawn-menu-vehicles">Veículos</button>
+					<button id="spawn-menu-vehicles" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18l-2-5-3-3H8l-3 3-2 5Zm2 0v3m14-3v3M8 14h8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><span class="fp-card-title">Veículos</span><small>Carroças e transporte</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 				<div class="spawn-category">
-					<button id="spawn-menu-objects">Objetos</button>
+					<button id="spawn-menu-objects" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 9 9-4M12 12 3 8m9 4v10"/></svg></span><span class="fp-card-title">Objetos</span><small>Props e elementos</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 				<div class="spawn-category">
-					<button id="spawn-menu-propsets">Propsets</button>
+					<button id="spawn-menu-propsets" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></span><span class="fp-card-title">Propsets</span><small>Conjuntos de objetos</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 				<div class="spawn-category">
-					<button id="spawn-menu-pickups">Pickups</button>
+					<button id="spawn-menu-pickups" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3Z"/></svg></span><span class="fp-card-title">Pickups</span><small>Itens coletáveis</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 				<div class="spawn-category">
-					<button id="spawn-menu-spooni">Spooni</button>
+					<button id="spawn-menu-spooni" class="fp-spawn-card"><span class="fp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="fp-card-title">Assets Spooni</span><small>Biblioteca de recursos</small><b class="fp-card-arrow" aria-hidden="true">›</b></button>
 				</div>
 			</div>
 			<button id="spawn-menu-close">Fechar</button>
@@ -220,15 +220,15 @@
 				<input type="text" id="object-database-search-filter" class="search-filter" placeholder="Buscar entidade..." value="">
 				<button id="object-database-sort" title="Ordenar: criação (mais antigo &#8594; mais recente)">&#9202;&#9650;</button>
 			</div>
-			<div id="object-database-stats">
-				<div class="object-database-stat">Tudo: <span id="object-database-total-entities"></span></div>
-				<div class="object-database-stat">Rede: <span id="object-database-total-networked"></span></div>
-				<div class="object-database-stat">Ped: <span id="object-database-total-peds"></span></div>
-				<div class="object-database-stat">Vei: <span id="object-database-total-vehicles"></span></div>
-				<div class="object-database-stat">Obj: <span id="object-database-total-objects"></span></div>
-				<div class="object-database-stat">Spo: <span id="spooni-database-total-spooni"></span></div>
+			<div class="fp-section-label">RESUMO DA CENA</div><div id="object-database-stats">
+				<div class="object-database-stat">Entidades <span id="object-database-total-entities"></span></div>
+				<div class="object-database-stat">Em rede <span id="object-database-total-networked"></span></div>
+				<div class="object-database-stat">Peds <span id="object-database-total-peds"></span></div>
+				<div class="object-database-stat">Veículos <span id="object-database-total-vehicles"></span></div>
+				<div class="object-database-stat">Objetos <span id="object-database-total-objects"></span></div>
+				<div class="object-database-stat">Spooni <span id="spooni-database-total-spooni"></span></div>
 			</div>
-			<div id="object-database-list" class="list"></div>
+			<div class="fp-section-label fp-list-label">ENTIDADES <span>Ctrl + clique · Shift para intervalo</span></div><div id="object-database-list" class="list"></div>
 			<div id="object-database-selection-bar">
 				<span id="object-database-selection-count"></span>
 				<button id="db-selection-move" title="Mover seleção com o gizmo">Mover</button>
@@ -331,7 +331,7 @@
 			<button id="attachment-options-menu-close">Voltar</button>
 		</div>
 		<div id="properties-menu" class="menu" data-panel-title="Propriedades">
-			<div id="properties-menu-entity">
+			<div class="fp-panel-intro">Ajuste a entidade selecionada com precisão.</div><div id="properties-menu-entity">
 				<div class="label">Propriedades de <span id="properties-menu-entity-type"></span></div>
 				<div class="value" id="properties-menu-entity-id"></div>
 			</div>
@@ -613,7 +613,7 @@
 			<button id="import-export-db-btn">Importar/Exportar</button>
 			<button id="save-load-db-menu-close-btn">Fechar</button>
 		</div>
-		<div id="import-export-db">
+		<div id="import-export-db" data-panel-title="Importar e exportar"><div class="fp-dialog-heading">TRANSFERÊNCIA DE PROJETOS</div><p class="fp-panel-intro">Escolha o formato para importar ou exportar seus objetos.</p>
 			<div id="import-export-controls">
 				<select id="import-export-format">
 					<option value="ymap">YMAP</option>
@@ -636,11 +636,11 @@
 			<textarea id="import-export-content" spellcheck="false"></textarea>
 			<button id="import-export-db-close">Fechar</button>
 		</div>
-		<div id="delete-db-prompt">
+		<div id="delete-db-prompt"><div class="fp-dialog-heading fp-danger">Excluir entidades?</div><p class="fp-panel-intro">Confirme a exclusão da seleção.</p>
 			<button id="yes-delete-db">Sim</button>
 			<button id="no-delete-db">Não</button>
 		</div>
-		<div id="offset-db-prompt">
+		<div id="offset-db-prompt"><div class="fp-dialog-heading">Mover entidades</div><p class="fp-panel-intro">Informe o deslocamento e a rotação.</p>
 			<input type="text" id="input-offset-db" placeholder="Deve ser formatado assim: 100.76, 42.0, 0.53">
 			<input type="text" id="input-rotation-db" placeholder="Deve ser formatado assim: 100.76, 42.0, 0.53">
 			<button id="confirm-offset-db">Confirmar</button>

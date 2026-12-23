@@ -1428,7 +1428,7 @@ function openDatabase(data,filter) {
 	document.getElementById('object-database-total-peds').innerHTML = totalPeds;
 	document.getElementById('object-database-total-vehicles').innerHTML = totalVehicles;
 	document.getElementById('object-database-total-objects').innerHTML = totalObjects;
-	document.getElementById('object-database-total-objects').innerHTML = totalObjects;
+	document.getElementById('spooni-database-total-spooni').innerHTML = totalSpooni;
 	document.getElementById('object-database-total-networked').innerHTML = totalNetworked;
 
 	document.querySelector('#object-database').style.display = 'flex';
@@ -1464,15 +1464,15 @@ function updatePropertiesMenu(data) {
 
 	switch (properties.type) {
 		case 1:
-			document.querySelector('#properties-menu-entity-type').innerHTML = 'ped';
+			document.querySelector('#properties-menu-entity-type').innerHTML = 'personagem';
 			document.querySelectorAll('.ped-property').forEach(e => e.style.display = 'block');
 			break;
 		case 2:
-			document.querySelector('#properties-menu-entity-type').innerHTML = 'vehicle';
+			document.querySelector('#properties-menu-entity-type').innerHTML = 'veículo';
 			document.querySelectorAll('.vehicle-property').forEach(e => e.style.display = 'block');
 			break;
 		case 3:
-			document.querySelector('#properties-menu-entity-type').innerHTML = 'object';
+			document.querySelector('#properties-menu-entity-type').innerHTML = 'objeto';
 			document.querySelectorAll('.object-property').forEach(e => e.style.display = 'block');
 			break;
 		case 4:
@@ -1486,7 +1486,7 @@ function updatePropertiesMenu(data) {
 			document.querySelectorAll('.spooni-property').forEach(e => e.style.display = 'block');
 			break;	
 		default:
-			document.querySelector('#properties-menu-entity-type').innerHTML = 'entity';
+			document.querySelector('#properties-menu-entity-type').innerHTML = 'entidade';
 			break;
 	}
 
@@ -3146,4 +3146,14 @@ window.addEventListener('load', function() {
 			});
 		}, handle);
 	});
+});
+
+document.addEventListener('DOMContentLoaded', function initializeForgePedHud() {
+    const hud = document.getElementById('hud');
+    const info = document.getElementById('info');
+    const coordinates = document.getElementById('cam-cursor-info');
+    const stack = document.createElement('div');
+    stack.id = 'fp-hud-stack';
+    hud.insertBefore(stack, info);
+    stack.append(coordinates, info);
 });
