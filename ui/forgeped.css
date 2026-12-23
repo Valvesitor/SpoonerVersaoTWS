@@ -439,3 +439,31 @@ body #properties-menu #properties #properties-health{height:20px!important;min-h
  body #hud #controls .control-and-help>.fp-key,body #hud #controls .control-and-help>.control-help{font-size:14px!important;}
  body #hud #controls .control-and-help>.fp-key{padding:4px 6px!important;min-height:25px!important;}
 }
+
+/* Translucent in-game surfaces. Alpha only on backgrounds, never on text or controls. */
+body .menu, body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu,
+body :is(#help-menu,#import-export-db,#delete-db-prompt,#offset-db-prompt){
+    background:linear-gradient(155deg,rgba(22,20,17,.77),rgba(12,12,12,.73))!important;
+}
+body #forgeped-brand,
+body #fp-hud-stack #cam-cursor-info,body #fp-hud-stack #info,
+body #hud #controls{background:rgba(14,14,13,.73)!important;}
+body #properties-menu-entity{background:rgba(55,42,25,.60)!important;}
+body .menu .list{background:rgba(17,16,15,.38)!important;}
+body .menu .list .object:not(.selected):not(.multi-selected){background:rgba(33,30,26,.52)!important;}
+body .menu .search input,
+body .menu input:not([type=checkbox]),body .menu select,body .menu textarea{
+    background:rgba(12,12,12,.52)!important;
+}
+body .menu button:not(.fp-spawn-card):not([id*="delete"]):not([id*="close"]):not([id*="cancel"]):not(#properties-gizmo):not(#db-selection-move):not(#save-db-btn):not(#add-to-db-btn):not(.spawn-by-name){
+    background:rgba(42,38,32,.57)!important;
+}
+body .menu button:hover:enabled:not(.fp-spawn-card){background:rgba(78,58,34,.85)!important;}
+body #spawn-menu button.fp-spawn-card{background:linear-gradient(145deg,rgba(41,37,30,.72),rgba(24,22,19,.44))!important;}
+body #spawn-menu button.fp-spawn-card:hover{background:rgba(70,51,30,.85)!important;}
+body #object-database-stats .object-database-stat{background:rgba(33,30,25,.52)!important;}
+body #properties-menu #properties #properties-health,
+body #properties-menu #properties .labelled-input-group input{background:rgba(12,12,12,.52)!important;}
+body #properties-menu #properties>.property button:not(.copy-button):not(#properties-delete):not(#properties-gizmo):not(:hover){background:rgba(42,38,32,.57)!important;}
+body #properties-menu #properties-menu-close-btn:not(:hover){background:rgba(20,20,19,.52)!important;}
+body #import-export-content{background:rgba(12,12,12,.52)!important;}
