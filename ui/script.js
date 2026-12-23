@@ -3157,3 +3157,18 @@ document.addEventListener('DOMContentLoaded', function initializeForgePedHud() {
     hud.insertBefore(stack, info);
     stack.append(coordinates, info);
 });
+
+
+/* Preserve the original Spooni sequence and keep copy controls by their labels. */
+document.addEventListener('DOMContentLoaded',function alignForgePedInspectorCopy(){
+    [['properties-adjust-speed',['copy-position','copy-vec4']],['properties-rotate-speed',['copy-rotation']]].forEach(([id,copyIds])=>{
+        const input=document.getElementById(id);
+        const row=input&&input.closest('.property');
+        const label=row&&row.querySelector('.label');
+        if(!label)return;
+        const tools=document.createElement('span');
+        tools.className='fp-copy-inline';
+        copyIds.forEach(copyId=>{const btn=document.getElementById(copyId);if(btn)tools.appendChild(btn);});
+        label.appendChild(tools);
+    });
+});

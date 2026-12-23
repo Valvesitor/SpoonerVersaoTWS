@@ -232,3 +232,164 @@ body #properties-menu #properties-model-container{display:flex!important;align-i
 body #properties-menu #properties-model-container .value{flex:1 1 auto;min-width:0;}
 body #properties-menu #properties .labelled-input-group,body #attachment-options-menu .labelled-input-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) 30px 30px!important;gap:4px!important;width:100%!important;align-items:end!important;}
 body #properties-menu #properties .labelled-input-group .copy-button,body #attachment-options-menu .labelled-input-group .copy-button{grid-column:auto!important;grid-row:auto!important;margin:0!important;align-self:end!important;}
+
+/* Larger accessible keyboard guide, clear plain-text key names instead of tiny icons. */
+body #hud #controls{position:fixed!important;bottom:12px!important;left:50%!important;top:auto!important;transform:translateX(-50%)!important;width:min(1440px,calc(100vw - 36px))!important;max-width:none!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:8px!important;align-items:stretch!important;padding:10px 12px!important;box-sizing:border-box!important;background:#111110fa!important;border:1px solid #736042!important;border-radius:12px!important;box-shadow:0 9px 26px #0008!important;z-index:60;}
+body #hud #controls[style*="display: none"]{display:none!important}
+body #hud #controls .fp-control-header{display:flex!important;justify-content:space-between;align-items:center;color:#d7b47a!important;font:700 11px 'Segoe UI',Arial,sans-serif!important;letter-spacing:.10em!important;padding:0 1px 2px!important;}
+body #hud #controls .fp-control-header span:last-child{color:#bdb6ac!important;font-weight:500!important;letter-spacing:.05em!important;}
+body #hud #controls .control-set{display:grid!important;gap:6px!important;width:100%!important;min-width:0!important;align-items:stretch!important;}
+body #hud #controls #entity-controls{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+body #hud #controls #basic-controls{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+body #hud #controls .control-set[style*="display: none"]{display:none!important}
+body #hud #controls .control-and-help{display:flex!important;align-items:center!important;gap:8px!important;padding:5px 7px!important;background:#20201e!important;border:1px solid #454139!important;border-radius:6px!important;min-width:0!important;min-height:37px!important;box-sizing:border-box!important;white-space:normal!important}
+body #hud #controls .control-and-help>.fp-key{font:700 13px/1.15 'Segoe UI',Arial,sans-serif!important;white-space:nowrap!important;font-variant-numeric:tabular-nums;flex:0 0 auto!important;min-width:26px!important;min-height:26px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:5px 7px!important;border:1px solid #e2c899!important;border-radius:5px!important;background:#ecdbbd!important;color:#211a13!important;box-shadow:0 2px 0 #9b835e!important;box-sizing:border-box!important;text-shadow:none!important;}
+body #hud #controls .control-and-help>.control-help{font:600 13px/1.2 'Segoe UI',Arial,sans-serif!important;color:#fff8f0!important;text-shadow:none!important;overflow-wrap:normal!important;min-width:0!important;}
+body .menu{max-height:calc(100vh - 192px)!important}
+body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 192px)!important}
+@media(max-height:800px){body #hud #controls{bottom:9px!important;width:calc(100vw - 24px)!important;gap:5px!important;padding:8px!important;}body #hud #controls .control-and-help{min-height:34px!important;padding:4px 5px!important;gap:6px!important;}body #hud #controls .control-and-help>.fp-key{font-size:12px!important;min-height:25px!important;padding:4px 6px!important}body #hud #controls .control-and-help>.control-help{font-size:13px!important}body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 140px)!important}body #properties{max-height:calc(100vh - 288px)!important}}
+@media(max-width:1100px){body #hud #controls #basic-controls{grid-template-columns:repeat(5,minmax(0,1fr))!important}body #hud #controls #entity-controls{grid-template-columns:repeat(4,minmax(0,1fr))!important}body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 176px)!important}}
+
+/* Reserve the whole footer plus breathing room, including the tall 720p layout. */
+body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 245px)!important}
+body #hud #controls .control-and-help>.fp-key{font-size:14px!important;}
+body #hud #controls .control-and-help>.control-help{font-size:14px!important;}
+@media(max-height:800px){body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 160px)!important}body #hud #controls .control-and-help>.fp-key{font-size:13px!important}body #hud #controls .control-and-help>.control-help{font-size:13px!important}}
+@media(max-width:1100px){body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 212px)!important}}
+
+/* Compact action strip. All secondary shortcuts remain in H / Help. */
+body #hud #controls{width:max-content!important;max-width:calc(100vw - 36px)!important;min-width:0!important;bottom:14px!important;padding:7px 9px!important;border-radius:9px!important;border-color:#66543b!important;background:#161513f5!important;gap:0!important;align-items:center!important;}
+body #hud #controls .control-set,body #hud #controls #entity-controls,body #hud #controls #basic-controls{width:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;gap:7px!important;align-items:center!important;}
+body #hud #controls .control-set[style*="display: none"]{display:none!important}
+body #hud #controls .control-and-help{border:none!important;border-right:1px solid #4b3a27!important;border-radius:0!important;background:transparent!important;min-height:27px!important;padding:0 7px 0 0!important;gap:5px!important;white-space:nowrap!important;flex:0 0 auto!important;}
+body #hud #controls .control-and-help:last-child{border-right:0!important;padding-right:0!important}
+body #hud #controls .control-and-help>.fp-key{font:700 13px/1.2 'Segoe UI',Arial,sans-serif!important;min-width:23px!important;min-height:23px!important;padding:3px 6px!important;background:#d7b47a!important;border-color:#edd1a2!important;color:#1a140c!important;box-shadow:none!important;border-radius:4px!important;}
+body #hud #controls .control-and-help>.control-help{font:600 13px/1.2 'Segoe UI',Arial,sans-serif!important;color:#fff9ee!important;white-space:nowrap!important;}
+body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 160px)!important}
+#help-menu{max-height:84vh!important;width:clamp(420px,42vw,720px)!important;max-width:calc(100vw - 26px)!important;padding:15px!important;box-sizing:border-box!important;border-radius:12px!important;background:#161513fa!important;}
+#help-content{overflow-y:auto!important;min-height:0!important;max-height:69vh!important;padding-right:8px!important}
+#help-menu h1,#help-menu h2{font-family:"Segoe UI",Arial,sans-serif!important;color:#f4dfbd!important;}
+#help-menu h1{font-size:20px!important}#help-menu h2{font-size:15px!important;}
+#help-content .fp-help-keys{width:100%!important;border-collapse:collapse!important;}
+#help-content .fp-help-keys td{padding:7px 8px!important;border-bottom:1px solid #40372c!important;font:500 13px/1.35 "Segoe UI",Arial,sans-serif!important;color:#fff6e6!important;}
+#help-content .fp-help-keys td:first-child{width:40%!important;}
+#help-content .fp-help-keys kbd{display:inline-block;padding:4px 7px;border-radius:4px;background:#d7b47a;color:#1f170e;font:700 12px/1.2 "Segoe UI",Arial,sans-serif;white-space:normal;}
+@media(max-height:800px){body #hud #controls{bottom:10px!important;max-width:calc(100vw - 24px)!important;padding:6px 8px!important;}body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 90px)!important}body #properties{max-height:calc(100vh - 248px)!important}}
+
+body #hud #controls #basic-controls[style*="display: none"],body #hud #controls #entity-controls[style*="display: none"]{display:none!important}
+
+/* Compact workspace: only the information needed while manipulating the scene.
+   Keep legible pixel-based type and preserve all actions in their menus. */
+body #forgeped-brand{top:12px!important;left:12px!important;gap:8px!important;min-width:0!important;width:auto!important;max-width:220px!important;padding:7px 10px!important;border-radius:8px!important;background:#121210eb!important;}
+body #forgeped-brand img{width:30px!important;height:30px!important}
+body #forgeped-brand .fp-brand-name{font-size:9px!important;letter-spacing:.10em!important}
+body #forgeped-brand .fp-brand-product{font-size:16px!important;letter-spacing:.015em!important}
+body #forgeped-brand .fp-brand-caption,body #forgeped-brand .fp-live{display:none!important}
+body #fp-hud-stack{top:66px!important;left:12px!important;width:184px!important;gap:6px!important;}
+body #fp-hud-stack #cam-cursor-info,body #fp-hud-stack #info{padding:7px 9px!important;border-radius:8px!important;background:#121210dc!important;border:1px solid #463d2d!important;box-shadow:none!important;}
+body #fp-hud-stack #cam-cursor-info>div:not(.fp-hud-label){margin:0!important;padding:4px 0!important;border:none!important;border-top:1px solid #3c3428!important;border-radius:0!important;background:none!important;}
+body #fp-hud-stack #cam-cursor-info>div:not(.fp-hud-label)>div{font:500 11px/1.25 "Segoe UI",Arial,sans-serif!important;}
+body #fp-hud-stack #cam-cursor-info>div span{font:600 11px/1.25 Consolas,monospace!important;color:#e7d2a9!important;}
+body #fp-hud-stack #cam-cursor-info>div div:first-child span{font:600 11px/1.25 "Segoe UI",Arial,sans-serif!important;color:#fff2df!important;}
+body #fp-hud-stack #info>div:not(#controls):not(.fp-hud-label){margin:0!important;padding:4px 0!important;border:none!important;border-top:1px solid #3c3428!important;border-radius:0!important;background:none!important;font:500 11px/1.3 "Segoe UI",Arial,sans-serif!important;}
+body #fp-hud-stack #info>div:not(#controls) span{font-size:11px!important;font-weight:600!important;color:#eddbbe!important;}
+body #fp-hud-stack #info>.fp-hud-label,body #fp-hud-stack #cam-cursor-info>.fp-hud-label{padding:0 0 3px!important;background:none!important;border:0!important;font:700 10px/1.2 "Segoe UI",Arial,sans-serif!important;letter-spacing:.07em!important;}
+body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{width:clamp(310px,24vw,390px)!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;min-height:0!important;max-height:calc(100vh - 120px)!important;height:auto!important;padding:10px!important;gap:5px!important;border-radius:10px!important;}
+body .menu::before{font:700 17px/1.2 "Segoe UI",Arial,sans-serif!important;padding:2px 0 6px!important;}
+body #spawn-menu{width:clamp(286px,22vw,340px)!important}
+body #spawn-menu #spawn-categories{display:grid!important;gap:6px!important;padding:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body #spawn-menu button.fp-spawn-card{height:66px!important;padding:8px!important;gap:2px!important;border-radius:7px!important;}
+body #spawn-menu .fp-card-icon{width:20px!important;height:20px!important;margin-bottom:1px!important;}
+body #spawn-menu .fp-card-icon svg{height:19px!important;width:19px!important;}
+body #spawn-menu .fp-card-title{font-size:12px!important;line-height:1.15!important}
+body #spawn-menu .fp-spawn-card small{font-size:10px!important;line-height:1.1!important;}
+body #spawn-menu .fp-card-arrow{font-size:17px!important;top:6px!important;right:8px!important;}
+body .fp-panel-intro{font-size:11px!important;margin:0 0 2px!important;line-height:1.25!important}
+body .menu .search input,body .menu .search button{height:30px!important;min-height:30px!important;font-size:12px!important}
+body .menu .search{gap:5px!important;margin:1px 0!important;}
+body .menu .search button{min-width:30px!important;}
+body #object-database-stats{gap:4px!important;}
+body #object-database-stats .object-database-stat{padding:5px 6px!important;font-size:11px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;border-radius:5px!important;}
+body #object-database-stats .object-database-stat span{display:inline!important;font-size:13px!important;line-height:1.15!important;margin:0!important;}
+body .fp-section-label{padding:3px 0!important;font-size:10px!important;letter-spacing:.04em!important;}
+body .fp-section-label span{font-size:9px!important}
+body .menu .list{min-height:50px!important;max-height:53vh!important;padding:4px!important;gap:0!important;}
+body .menu .list .object{min-height:26px!important;padding:3px 6px!important;font-size:12px!important;line-height:18px!important;margin:2px 0!important;}
+body #object-database-list{max-height:34vh!important;}
+body #object-database-selection-bar{padding:4px 0!important;gap:4px!important;}
+body #object-database-selection-count{font-size:11px!important;}
+body .menu button:not(.fp-spawn-card),body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu :is(button,input:not([type=checkbox]),select){min-height:26px!important;height:auto!important;font-size:12px!important;line-height:1.2!important;padding:4px 6px!important}
+body #properties-menu-entity{padding:7px 8px!important;min-height:0!important;font-size:12px!important;}
+body #properties-menu-entity .value{font-size:14px!important;}
+body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu :is(.property,.attachment-option){padding:4px 3px!important;}
+body #properties,body #ped-options,body #vehicle-options,body #lights-options,body #config-flags-list,body #attachment-options{max-height:calc(100vh - 210px)!important;min-height:48px!important;overflow:auto!important;}
+body #hud #controls{width:max-content!important;max-width:calc(100vw - 24px)!important;bottom:10px!important;padding:5px 7px!important;background:#121210e9!important;border-radius:7px!important;box-shadow:none!important}
+body #hud #controls .control-and-help{gap:4px!important;padding-right:5px!important;min-height:24px!important;}
+body #hud #controls .control-and-help>.fp-key{min-height:20px!important;min-width:19px!important;padding:2px 5px!important;font-size:12px!important;}
+body #hud #controls .control-and-help>.control-help{font-size:12px!important;}
+@media(min-width:1530px){body #fp-hud-stack{width:192px!important;}}
+@media(max-height:800px){body .menu,body :is(#properties-menu,#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{max-height:calc(100vh - 92px)!important;}
+ body #properties{max-height:calc(100vh - 218px)!important}}
+
+/* Narrow lists; precision fields get enough room to display full coordinates. */
+body #object-database.menu{width:clamp(306px,23vw,360px)!important;max-width:none!important;min-width:0!important}
+body #fp-hud-stack #info>div:not(#controls):not(.fp-hud-label){white-space:normal!important;text-overflow:clip!important;overflow:visible!important;}
+body #fp-hud-stack #info>div:not(#controls):not(.fp-hud-label) span{white-space:normal!important;text-overflow:clip!important}
+body #properties-menu.menu,body #attachment-options-menu.menu{width:clamp(352px,25vw,400px)!important;max-width:none!important}
+body #properties-menu #properties .labelled-input-group,body #attachment-options-menu .labelled-input-group{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;}
+body #properties-menu #properties .labelled-input-group input,body #attachment-options-menu .labelled-input-group input{font:500 12px/1.2 Consolas,monospace!important;min-width:0!important;width:100%!important;padding:4px 3px!important;appearance:textfield!important;}
+body #properties-menu #properties .labelled-input-group input::-webkit-inner-spin-button,body #attachment-options-menu .labelled-input-group input::-webkit-inner-spin-button{appearance:none!important;}
+body #properties-menu #properties .labelled-input-group button.copy-button,body #attachment-options-menu .labelled-input-group button.copy-button{grid-row:2!important;grid-column:auto!important;justify-self:start!important;min-height:22px!important;max-height:22px!important;width:26px!important;min-width:26px!important;}
+body #properties-menu #properties .labelled-input-group .copy-button img,body #attachment-options-menu .labelled-input-group .copy-button img{height:13px!important;width:13px!important;}
+
+
+
+/* Original Spooni property layout: a single, narrow list, original control
+   order, no tabs. Compact rows and inline copies prevent footer clipping. */
+body #properties-menu.menu{width:clamp(306px,23.8vw,382px)!important;min-width:0!important;max-width:none!important;max-height:calc(100vh - 86px)!important;top:50%!important;right:12px!important;transform:translateY(-50%)!important;height:auto!important;min-height:0!important;padding:8px!important;gap:4px!important;}
+body #properties-menu.menu::before{content:""!important;height:2px!important;background:linear-gradient(90deg,#d7b47a,#453624)!important;padding:0!important;border:0!important;flex:0 0 2px!important;}
+body #properties-menu .fp-panel-intro{display:none!important;}
+body #properties-menu-entity{display:flex!important;gap:6px!important;align-items:center!important;justify-content:space-between!important;padding:5px 8px!important;min-height:0!important;margin:0!important;border-radius:6px!important;}
+body #properties-menu-entity .label,body #properties-menu-entity .value{font:700 12px/1.2 "Segoe UI",Arial,sans-serif!important;}
+body #properties-menu-entity .value{color:#f4d89f!important;}
+body #properties-menu #properties{display:flex!important;flex-direction:column!important;gap:3px!important;height:auto!important;min-height:0!important;max-height:calc(100vh - 160px)!important;padding:4px 0!important;border:0!important;background:none!important;overflow-y:auto!important;}
+body #properties-menu #properties>.property{margin:0!important;padding:0!important;min-height:0!important;border:0!important;flex-shrink:0!important;}
+body #properties-menu #properties #properties-model-container{display:flex!important;align-items:center!important;gap:5px!important;padding:2px 0 3px!important;border:0!important;}
+body #properties-menu #properties #properties-model-container .value{font:600 12px/1.2 Consolas,monospace!important;flex:1!important;min-width:0!important;}
+body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:22px!important;height:auto!important;line-height:1.15!important;font:650 11px/1.15 "Segoe UI",Arial,sans-serif!important;padding:3px 5px!important;white-space:normal!important;border-radius:5px!important;}
+body #properties-menu #properties .property.multiple{gap:4px!important;}
+body #properties-menu #properties .property .label{font:650 11px/1.2 "Segoe UI",Arial,sans-serif!important;line-height:1.2!important;}
+body #properties-menu #properties>.property:has(.labelled-input-group)>.label{display:flex!important;align-items:center!important;gap:6px!important;justify-content:space-between!important;margin:1px 0!important;}
+body #properties-menu #properties>.property:has(.labelled-input-group)>.label::after{content:none!important;}
+body #properties-menu #properties .fp-copy-inline{display:flex!important;gap:3px!important;margin-left:auto!important;}
+body #properties-menu #properties .fp-copy-inline button.copy-button,body #properties-menu #properties #copy-model-name{width:25px!important;min-width:25px!important;height:21px!important;min-height:21px!important;max-height:21px!important;padding:2px!important;}
+body #properties-menu #properties .fp-copy-inline button.copy-button img,body #properties-menu #properties #copy-model-name img{width:13px!important;height:13px!important;}
+body #properties-menu #properties .labelled-input-group{margin:0!important;gap:3px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+body #properties-menu #properties .labelled-input-group input{font:500 11px/1.2 Consolas,monospace!important;height:23px!important;min-height:23px!important;padding:2px 3px!important;}
+body #properties-menu #properties .labelled-input .input-label{font-size:9px!important;line-height:1.15!important;}
+body #properties-menu #properties>.property:has(#properties-health){display:flex!important;align-items:center!important;gap:8px!important;}
+body #properties-menu #properties #properties-health{min-height:23px!important;height:23px!important;min-width:0!important;width:100%!important;padding:3px!important;}
+body #properties-menu #properties #properties-delete{background:#3a2521!important;border-color:#80514b!important;color:#f0bfb2!important;}
+body #properties-menu #properties-menu-close-btn{flex-shrink:0!important;}
+@media(min-height:880px){body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:25px!important;font-size:12px!important;}body #properties-menu #properties{gap:4px!important;}body #properties-menu #properties .labelled-input-group input{font-size:12px!important;height:25px!important;min-height:25px!important;}}
+
+/* 720p: compact vertical rhythm identical in spirit to the original. */
+body #properties-menu #properties{gap:2px!important;padding:2px 0!important;}
+body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:21px!important;padding:3px 4px!important;}
+body #properties-menu #properties>.property:has(.labelled-input-group)>.label{margin:0!important;}
+body #properties-menu #properties .labelled-input-group input{height:22px!important;min-height:22px!important;}
+@media(min-height:880px){body #properties-menu #properties{gap:4px!important;}body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:25px!important;}body #properties-menu #properties .labelled-input-group input{height:25px!important;min-height:25px!important;}}
+
+/* Faithful Kibook inspector: vertical coordinate fields in a narrow sidebar,
+   with the modern branding and extra Spooni v5 controls retained. */
+body #properties-menu.menu{width:clamp(264px,20.5vw,330px)!important;top:12px!important;right:12px!important;transform:none!important;max-height:calc(100vh - 62px)!important;padding:7px!important;gap:3px!important;}
+body #properties-menu #properties{gap:2px!important;max-height:calc(100vh - 117px)!important;padding:2px 0!important;}
+body #properties-menu #properties .labelled-input-group{display:grid!important;grid-template-columns:1fr!important;gap:2px!important;}
+body #properties-menu #properties .labelled-input-group .labelled-input{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;align-items:center!important;gap:4px!important;}
+body #properties-menu #properties .labelled-input-group .labelled-input .input-label{font-size:10px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;}
+body #properties-menu #properties .labelled-input-group input{height:18px!important;min-height:18px!important;font:500 11px/1.1 Consolas,monospace!important;padding:2px 5px!important;}
+body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:20px!important;font-size:11px!important;padding:3px 4px!important;}
+body #properties-menu #properties-model-container .value{font-size:11px!important;}
+body #properties-menu #properties .property .label{font-size:11px!important;}
+body #properties-menu #properties #properties-health{height:20px!important;min-height:20px!important;}
+@media(min-height:880px){body #properties-menu #properties{gap:4px!important;}body #properties-menu #properties .labelled-input-group input{height:23px!important;min-height:23px!important;font-size:12px!important;}body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:24px!important;font-size:12px!important;}}
