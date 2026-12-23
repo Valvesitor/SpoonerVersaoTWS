@@ -1,22 +1,28 @@
 <html>
 	<head>
 		<meta charset="UTF-8">
-		<title>TWS Elegant Spooner</title>
-		<link rel="stylesheet" href="style.css?v=22b">
+		<title>ForgePed Studio | Spooner</title>
+		<link rel="stylesheet" href="style.css?v=5-forgeped">
 		<link rel="stylesheet" href="rdr3.css">
+		<link rel="stylesheet" href="forgeped.css?v=5">
 		<script src="script.js"></script>
 	</head>
 	<body>
+		<!-- 3D-Gizmo (gs_gizmo-Bundle, Original-Dateinamen aus dem Vite-Build — NIE umbenennen,
+		     die Modul-Imports sind fest verdrahtet!); mountet auf #root -->
+		<div id="root"></div>
+		<script type="module" crossorigin src="./gizmo/index-Cz3nLCWQ.js"></script>
 		<div id="hud">
+			<div id="forgeped-brand" aria-label="ForgePed Studio Spooner"><img src="./img/forgeped-logo.png" alt=""><div><div class="fp-brand-name">FORGEPED STUDIO</div><div class="fp-brand-product">SPOONER <span>V5</span></div><div class="fp-brand-caption">EDITOR DE ENTIDADES</div></div></div>
 			<div id="crosshair" class="inactive">+</div>
 			<div id="info">
 				<div id="entity-info"><span id="entity-type"></span>: <span id="entity-id"></span> (<span id="model-name"></span>) <span id="entity-net-id"></span></div>
 				<div id="spawn-info">Criar: <span id="spawn-id"></span></div>
 				<div><span style="font-weight: bold;">Velocidade: </span><span id="speed"></span></div>
-				<div><span style="font-weight: bold;">Ajuste Rato: </span><span id="adjust-mode"></span> - Veloc: <span id="adjust-speed"></span></div>
+				<div><span style="font-weight: bold;">Ajuste do mouse: </span><span id="adjust-mode"></span> - Veloc: <span id="adjust-speed"></span></div>
 				<div><span style="font-weight: bold;">Rodar: </span><span id="rotate-mode"></span> - Veloc: <span id="rotate-speed"></span></div>
 				<div id="focus-info" style="display: none">Foco: <span id="focus-target"></span> (<span id="focus-mode"></span>)</div>
-				<div id="place-on-ground-container">Colar ao Chão: <span id="place-on-ground"></span></div>
+				<div id="place-on-ground-container">Fixar ao chão: <span id="place-on-ground"></span></div>
 				<div id="controls">
 					<div id="basic-controls" class="control-set">
 						<div class="control-and-help">
@@ -41,7 +47,7 @@
 						</div>
 						<div class="control-and-help">
 							<div class="control">J</div>
-							<div class="control-help">BDs Guardadas</div>
+							<div class="control-help">Projetos salvos</div>
 						</div>
 						<div class="control-and-help">
 							<div class="control">vu</div>
@@ -89,7 +95,7 @@
 						</div>
 						<div class="control-and-help">
 							<div class="control">78I</div>
-							<div class="control-help">Modo Rato</div>
+							<div class="control-help">Modo mouse</div>
 						</div>
 						<div class="control-and-help">
 							<div class="control">U</div>
@@ -142,7 +148,7 @@
 				</div>
 			</div>
 		</div>
-		<div id="spawn-menu" class="menu">
+		<div id="spawn-menu" class="menu" data-panel-title="Criar entidade">
 			<div id="spawn-categories">
 				<div class="spawn-category">
 					<button id="spawn-menu-peds">Peds</button>
@@ -165,9 +171,9 @@
 			</div>
 			<button id="spawn-menu-close">Fechar</button>
 		</div>
-		<div id="ped-menu" class="menu">
+		<div id="ped-menu" class="menu" data-panel-title="Personagens">
 			<div id="ped-search" class="search">
-				<input type="text" id="ped-search-filter" class="search-filter" value="">
+				<input type="text" id="ped-search-filter" class="search-filter" placeholder="Buscar personagem ou modelo..." value="">
 				<button id="favourite-peds" class="favourites">
 					<i><img src="./img/star-off.svg" width="24" height="24"></i>
 				</button>
@@ -176,7 +182,7 @@
 			<button id="ped-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="ped-menu-close-btn">Voltar</button>
 		</div>
-		<div id="vehicle-menu" class="menu">
+		<div id="vehicle-menu" class="menu" data-panel-title="Veículos">
 			<div id="vehicle-search" class="search">
 				<input type="text" id="vehicle-search-filter" class="search-filter" value="">
 				<button id="favourite-vehicles" class="favourites">
@@ -187,9 +193,9 @@
 			<button id="vehicle-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="vehicle-menu-close-btn">Voltar</button>
 		</div>
-		<div id="object-menu" class="menu">
+		<div id="object-menu" class="menu" data-panel-title="Objetos">
 			<div id="object-search" class="search">
-				<input type="text" id="object-search-filter" class="search-filter" value="">
+				<input type="text" id="object-search-filter" class="search-filter" placeholder="Buscar objeto..." value="">
 				<button id="favourite-objects" class="favourites">
 					<i><img src="./img/star-off.svg" width="24" height="24"></i>
 				</button>
@@ -198,7 +204,7 @@
 			<button id="object-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="object-menu-close-btn">Voltar</button>
 		</div>
-		<div id="spooni-menu" class="menu">
+		<div id="spooni-menu" class="menu" data-panel-title="Assets Spooni">
 			<div id="spooni-search" class="search">
 				<input type="text" id="spooni-search-filter" class="search-filter" value="">
 				<button id="favourite-spooni" class="favourites">
@@ -209,9 +215,10 @@
 			<button id="spooni-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="spooni-menu-close-btn">Voltar</button>
 		</div>
-		<div id="object-database" class="menu">
+		<div id="object-database" class="menu" data-panel-title="Base de entidades">
 			<div id="object-database-search" class="search">
-				<input type="text" id="object-database-search-filter" class="search-filter" value="">
+				<input type="text" id="object-database-search-filter" class="search-filter" placeholder="Buscar entidade..." value="">
+				<button id="object-database-sort" title="Ordenar: criação (mais antigo &#8594; mais recente)">&#9202;&#9650;</button>
 			</div>
 			<div id="object-database-stats">
 				<div class="object-database-stat">Tudo: <span id="object-database-total-entities"></span></div>
@@ -222,11 +229,18 @@
 				<div class="object-database-stat">Spo: <span id="spooni-database-total-spooni"></span></div>
 			</div>
 			<div id="object-database-list" class="list"></div>
-			<button id="add-to-db-btn">Adicionar à BD</button>
-			<button id="object-database-delete-all-btn">Eliminar Tudo</button>
+			<div id="object-database-selection-bar">
+				<span id="object-database-selection-count"></span>
+				<button id="db-selection-move" title="Mover seleção com o gizmo">Mover</button>
+				<button id="db-selection-export" title="Exportar apenas a seleção">Exportar</button>
+				<button id="db-selection-delete" title="Excluir seleção">Excluir</button>
+				<button id="db-selection-clear" title="Limpar seleção">&#10005;</button>
+			</div>
+			<button id="add-to-db-btn">Adicionar à base</button>
+			<button id="object-database-delete-all-btn">Excluir tudo</button>
 			<button id="object-database-close-btn">Fechar</button>
 		</div>
-		<div id="add-to-db-menu" class="menu">
+		<div id="add-to-db-menu" class="menu" data-panel-title="Adicionar entidade">
 			<div id="add-to-db-options">
 				<span>Handle:</span>
 				<input id="custom-entity-handle">
@@ -234,7 +248,7 @@
 			</div>
 			<button id="add-to-db-menu-close">Voltar</button>
 		</div>
-		<div id="attachment-options-menu" class="menu">
+		<div id="attachment-options-menu" class="menu" data-panel-title="Anexos">
 			<button id="attachment-options-detach">Desanexar</button>
 			<div id="attach-to-list" class="list"></div>
 			<div>
@@ -316,7 +330,7 @@
 			</div>
 			<button id="attachment-options-menu-close">Voltar</button>
 		</div>
-		<div id="properties-menu" class="menu">
+		<div id="properties-menu" class="menu" data-panel-title="Propriedades">
 			<div id="properties-menu-entity">
 				<div class="label">Propriedades de <span id="properties-menu-entity-type"></span></div>
 				<div class="value" id="properties-menu-entity-id"></div>
@@ -363,10 +377,12 @@
 						<button id="copy-position" class="copy-button">
 							<i><img src="./img/clipboard.svg" width="24" height="24"></i>
 						</button>
+						<button id="copy-vec4" class="copy-button" title="Copiar x, y, z e orientação">v4</button>
 					</div>
 				</div>
 				<div class="property multiple">
 					<button id="properties-place-here">Colocar Aqui</button>
+					<button id="properties-gizmo" title="Mover ou girar com o gizmo 3D">Gizmo 3D</button>
 					<button id="properties-goto">Ir Para</button>
 				</div>
 				<div class="property">
@@ -441,7 +457,7 @@
 			</div>
 			<button id="properties-menu-close-btn">Fechar</button>
 		</div>
-		<div id="ped-options-menu" class="menu">
+		<div id="ped-options-menu" class="menu" data-panel-title="Opções do personagem">
 			<div id="ped-options" class="list">
 				<div class="property player-property">
 					<button id="properties-player-model">Mudar Modelo</button>
@@ -523,8 +539,8 @@
 			</div>
 			<button id="ped-options-menu-close">Voltar</button>
 		</div>
-		<div id="entity-select-menu" class="menu"></div>
-		<div id="walk-style-menu" class="menu">
+		<div id="entity-select-menu" class="menu" data-panel-title="Selecionar entidade"></div>
+		<div id="walk-style-menu" class="menu" data-panel-title="Modo de andar">
 			<div id="walk-style-search" class="search">
 				<input type="text" id="walk-style-search-filter" class="search-filter" value="">
 				<button id="favourite-walk-styles" class="favourites">
@@ -534,7 +550,7 @@
 			<div id="walk-style-list" class="list"></div>
 			<button id="walk-style-menu-close">Voltar</button>
 		</div>
-		<div id="weapon-menu" class="menu">
+		<div id="weapon-menu" class="menu" data-panel-title="Armas">
 			<div id="weapon-search" class="search">
 				<input type="text" id="weapon-search-filter" class="search-filter" value="">
 				<button id="favourite-weapons" class="favourites">
@@ -544,7 +560,7 @@
 			<div id="weapon-list" class="list"></div>
 			<button id="weapon-menu-close">Voltar</button>
 		</div>
-		<div id="vehicle-options-menu" class="menu">
+		<div id="vehicle-options-menu" class="menu" data-panel-title="Opções do veículo">
 			<div id="vehicle-options" class="list">
 				<div class="property">
 					<button id="properties-repair-vehicle">Reparar Veículo</button>
@@ -563,7 +579,7 @@
 			</div>
 			<button id="vehicle-options-menu-close">Voltar</button>
 		</div>
-		<div id="scenario-menu" class="menu">
+		<div id="scenario-menu" class="menu" data-panel-title="Cenários">
 			<div id="scenario-search" class="search">
 				<input type="text" id="scenario-search-filter" class="search-filter" value="">
 				<button id="favourite-scenarios" class="favourites">
@@ -574,7 +590,7 @@
 			<button id="scenario-stop">Parar Cenário</button>
 			<button id="scenario-menu-close">Voltar</button>
 		</div>
-		<div id="save-load-db-menu" class="menu">
+		<div id="save-load-db-menu" class="menu" data-panel-title="Projetos salvos">
 			<div id="db-list" class="list"></div>
 			<div id="load-db-options">
 				<div>
@@ -587,7 +603,7 @@
 				</div>
 				<div>
 					<input id="store-deleted" type="checkbox">
-					<span>Guardar/Carregar eliminações</span>
+					<span>Salvar/Carregar eliminações</span>
 				</div>
 			</div>
 			<div id="save-db-options">
@@ -615,6 +631,7 @@
 				<input type="text" id="import-url" placeholder="Importar de URL">
 				<button id="import-db">Importar</button>
 				<button id="export-db">Exportar</button>
+				<span id="import-export-selection-info"></span>
 			</div>
 			<textarea id="import-export-content" spellcheck="false"></textarea>
 			<button id="import-export-db-close">Fechar</button>
@@ -629,7 +646,7 @@
 			<button id="confirm-offset-db">Confirmar</button>
 			<button id="cancel-offset-db">Cancelar</button>
 		</div>
-		<div id="lights-options-menu" class="menu">
+		<div id="lights-options-menu" class="menu" data-panel-title="Iluminação">
 			<div id="lights-options" class="list">
 				<div class="property">
 					<div class="label">Intensidade (local)</div>
@@ -648,7 +665,7 @@
 			</div>
 			<button id="lights-options-menu-close">Voltar</button>
 		</div>
-		<div id="animation-menu" class="menu">
+		<div id="animation-menu" class="menu" data-panel-title="Animações">
 			<div id="animation-search" class="search">
 				<input type="text" id="animation-search-filter" class="search-filter" value="">
 				<button id="favourite-animations" class="favourites">
@@ -685,7 +702,7 @@
 			<button id="animation-stop">Parar Animação</button>
 			<button id="animation-menu-close">Voltar</button>
 		</div>
-		<div id="propset-menu" class="menu">
+		<div id="propset-menu" class="menu" data-panel-title="Conjuntos de objetos">
 			<div id="propset-search" class="search">
 				<input type="text" id="propset-search-filter" class="search-filter" value="">
 				<button id="favourite-propsets" class="favourites">
@@ -696,7 +713,7 @@
 			<button id="propset-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="propset-menu-close-btn">Voltar</button>
 		</div>
-		<div id="pickup-menu" class="menu">
+		<div id="pickup-menu" class="menu" data-panel-title="Pickups">
 			<div id="pickup-search" class="search">
 				<input type="text" id="pickup-search-filter" class="search-filter" value="">
 				<button id="favourite-pickups" class="favourites">
@@ -707,7 +724,7 @@
 			<button id="pickup-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="pickup-menu-close-btn">Voltar</button>
 		</div>
-		<div id="player-model-menu" class="menu">
+		<div id="player-model-menu" class="menu" data-panel-title="Modelo do jogador">
 			<div id="player-model-search" class="search">
 				<input type="text" id="player-model-search-filter" class="search-filter" value="">
 				<button id="favourite-player-models" class="favourites">
@@ -718,7 +735,7 @@
 			<button id="player-model-spawn-by-name" class="spawn-by-name">Criar por Nome</button>
 			<button id="player-model-menu-close-btn">Voltar</button>
 		</div>
-		<div id="config-flags-menu" class="menu">
+		<div id="config-flags-menu" class="menu" data-panel-title="Configuração de personagens">
 			<div id="config-flags-list" class="list"></div>
 			<div class="add-config-flag-container">
 				<div id="config-flag-label">Definir flag:</div>
@@ -789,7 +806,7 @@
 					<tr>
 						<td class="control">I</td>
 						<td>
-							Alternar modos de ajuste do rato:
+							Alternar modos de ajuste do mouse:
 							<ul>
 								<li><strong>X</strong>: Move entidade no eixo X</li>
 								<li><strong>Y</strong>: Move entidade no eixo Y</li>
@@ -800,15 +817,15 @@
 					</tr>
 					<tr>
 						<td class="control">U</td>
-						<td>Alternar colar ao chão no ajuste de rato</td>
+						<td>Alternar colar ao chão no ajuste do mouse</td>
 					</tr>
 					<tr>
 						<td class="control">7</td>
-						<td><strong>Desligar</strong> ajuste de rato (apenas teclas funcionam)</td>
+						<td><strong>Desligar</strong> ajuste do mouse (apenas teclas funcionam)</td>
 					</tr>
 					<tr>
 						<td class="control">8</td>
-						<td>Voltar ao modo <strong>Livre</strong> de rato</td>
+						<td>Voltar ao modo <strong>Livre</strong> do mouse</td>
 					</tr>
 					<tr>
 						<td class="control">G</td>
@@ -854,7 +871,7 @@
 					</tr>
 					<tr>
 						<td class="control">J</td>
-						<td>Abrir menu <strong>Guardar/Carregar BD</strong></td>
+						<td>Abrir menu <strong>Salvar/Carregar BD</strong></td>
 					</tr>
 					<tr>
 						<td class="control">k</td>

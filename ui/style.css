@@ -548,6 +548,68 @@ textarea {
 	display: inline-block;
 }
 
+/* Gizmo-Canvas: visibility statt display — bei display:none mountet der
+   WebGL-Canvas mit 0x0 und bleibt nach dem Einblenden unsichtbar */
+#root {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+#root.active {
+	visibility: visible;
+	pointer-events: auto;
+}
+
+#object-database-sort {
+	margin-left: 0.25vw;
+	font-size: 1.5vh;
+	white-space: nowrap;
+}
+
+#object-database-list {
+	user-select: none;
+}
+
+.object.multi-selected {
+	background-color: rgba(255, 165, 0, 0.45);
+	border-radius: 10px;
+}
+
+.object.multi-selected:hover {
+	background-color: rgba(255, 165, 0, 0.7);
+	color: white;
+}
+
+#object-database-selection-bar {
+	display: none;
+	align-items: center;
+	gap: 0.25vw;
+	font-size: 1.5vh;
+	border-top: 1px solid white;
+	padding: 0.25vh 0;
+}
+
+#object-database-selection-bar button {
+	font-size: 1.5vh;
+}
+
+#object-database-selection-count {
+	flex-grow: 1;
+	white-space: nowrap;
+}
+
+#import-export-selection-info {
+	color: orange;
+	font-size: 1.5vh;
+	align-self: center;
+	margin-left: 0.25vw;
+}
+
 .arrow-keys {
 	display: inline-grid;
 	grid-template-columns: repeat(3, max-content);
@@ -616,25 +678,25 @@ textarea {
 }
 
 /* =========================================================
-   TWS Elegant UI v8 - premium visual overhaul
+   ForgePed UI v8 - premium visual overhaul
    Applied over the original Spooner CSS.
    ========================================================= */
 :root {
-	--tws-bg: rgba(6, 8, 12, 0.82);
-	--tws-bg-soft: rgba(8, 10, 16, 0.62);
-	--tws-bg-card: rgba(10, 12, 18, 0.78);
-	--tws-border: rgba(255, 255, 255, 0.13);
-	--tws-border-strong: rgba(255, 255, 255, 0.24);
-	--tws-gold: #d8b85a;
-	--tws-gold-soft: rgba(216, 184, 90, 0.26);
-	--tws-blue: #67c8ff;
-	--tws-green: #74d990;
-	--tws-red: #e05a5a;
-	--tws-purple: #c9a7ff;
-	--tws-pink: #ff95bd;
-	--tws-text: rgba(255, 255, 255, 0.94);
-	--tws-muted: rgba(255, 255, 255, 0.66);
-	--tws-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+	--fp-bg: rgba(6, 8, 12, 0.82);
+	--fp-bg-soft: rgba(8, 10, 16, 0.62);
+	--fp-bg-card: rgba(10, 12, 18, 0.78);
+	--fp-border: rgba(255, 255, 255, 0.13);
+	--fp-border-strong: rgba(255, 255, 255, 0.24);
+	--fp-gold: #d8b85a;
+	--fp-gold-soft: rgba(216, 184, 90, 0.26);
+	--fp-blue: #67c8ff;
+	--fp-green: #74d990;
+	--fp-red: #e05a5a;
+	--fp-purple: #c9a7ff;
+	--fp-pink: #ff95bd;
+	--fp-text: rgba(255, 255, 255, 0.94);
+	--fp-muted: rgba(255, 255, 255, 0.66);
+	--fp-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
 }
 
 html,
@@ -666,8 +728,8 @@ button {
 	min-height: 2.65vh;
 	padding: 0.36vh 0.72vw;
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045)) !important;
-	color: var(--tws-text) !important;
-	border: 1px solid var(--tws-border) !important;
+	color: var(--fp-text) !important;
+	border: 1px solid var(--fp-border) !important;
 	border-radius: 9px !important;
 	font-size: 1.22vh !important;
 	font-weight: 800 !important;
@@ -702,7 +764,7 @@ input,
 select,
 textarea {
 	background: rgba(0, 0, 0, 0.42) !important;
-	color: var(--tws-text) !important;
+	color: var(--fp-text) !important;
 	border: 1px solid rgba(255, 255, 255, 0.15) !important;
 	border-radius: 9px !important;
 	font-size: 1.32vh !important;
@@ -748,11 +810,11 @@ input[type="checkbox"]:checked {
 	gap: 0.52vh;
 	overflow: hidden !important;
 	background: linear-gradient(180deg, rgba(7, 9, 15, 0.88), rgba(7, 9, 15, 0.74)) !important;
-	color: var(--tws-text) !important;
-	border: 1px solid var(--tws-border) !important;
+	color: var(--fp-text) !important;
+	border: 1px solid var(--fp-border) !important;
 	border-top-color: rgba(255, 255, 255, 0.22) !important;
 	border-radius: 16px !important;
-	box-shadow: var(--tws-shadow) !important;
+	box-shadow: var(--fp-shadow) !important;
 	font-size: 1.34vh !important;
 	line-height: 1.5vh;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
@@ -851,7 +913,7 @@ input[type="checkbox"]:checked {
 .database:hover {
 	background: rgba(216, 184, 90, 0.15) !important;
 	border-color: rgba(216, 184, 90, 0.32);
-	border-left-color: var(--tws-gold) !important;
+	border-left-color: var(--fp-gold) !important;
 	color: #fff !important;
 	transform: translateX(-2px);
 }
@@ -860,32 +922,32 @@ input[type="checkbox"]:checked {
 .database.selected {
 	background: linear-gradient(90deg, rgba(216, 184, 90, 0.36), rgba(255, 255, 255, 0.07)) !important;
 	border-color: rgba(216, 184, 90, 0.55) !important;
-	border-left-color: var(--tws-gold) !important;
+	border-left-color: var(--fp-gold) !important;
 	color: #fff !important;
 }
 
 .object.favourite {
 	background: rgba(216, 184, 90, 0.15) !important;
-	border-left-color: var(--tws-gold) !important;
+	border-left-color: var(--fp-gold) !important;
 }
 
 .object.self {
 	background: rgba(103, 200, 255, 0.13) !important;
-	border-left-color: var(--tws-blue) !important;
+	border-left-color: var(--fp-blue) !important;
 }
 
 .object.invalid {
 	background: rgba(224, 90, 90, 0.14) !important;
-	border-left-color: var(--tws-red) !important;
+	border-left-color: var(--fp-red) !important;
 }
 
-.tws-word-a { color: var(--tws-blue) !important; }
-.tws-word-b { color: var(--tws-gold) !important; }
-.tws-word-c { color: var(--tws-green) !important; }
-.tws-word-d { color: var(--tws-pink) !important; }
-.tws-word-e { color: var(--tws-purple) !important; }
-.tws-separator { color: rgba(255, 255, 255, 0.46) !important; }
-.tws-colon { color: var(--tws-gold) !important; font-weight: 900; }
+.fp-word-a { color: var(--fp-blue) !important; }
+.fp-word-b { color: var(--fp-gold) !important; }
+.fp-word-c { color: var(--fp-green) !important; }
+.fp-word-d { color: var(--fp-pink) !important; }
+.fp-word-e { color: var(--fp-purple) !important; }
+.fp-separator { color: rgba(255, 255, 255, 0.46) !important; }
+.fp-colon { color: var(--fp-gold) !important; font-weight: 900; }
 
 /* -------- Spawn categories -------- */
 #spawn-menu {
@@ -931,7 +993,7 @@ input[type="checkbox"]:checked {
 }
 
 .object-database-stat span {
-	color: var(--tws-gold);
+	color: var(--fp-gold);
 }
 
 /* -------- Properties menu -------- */
@@ -966,7 +1028,7 @@ input[type="checkbox"]:checked {
 }
 
 #properties-menu .value {
-	color: var(--tws-gold);
+	color: var(--fp-gold);
 	font-weight: 900;
 }
 
@@ -1077,10 +1139,10 @@ input[type="checkbox"]:checked {
 #delete-db-prompt,
 #offset-db-prompt {
 	background: linear-gradient(180deg, rgba(7, 9, 15, 0.90), rgba(7, 9, 15, 0.78)) !important;
-	color: var(--tws-text) !important;
-	border: 1px solid var(--tws-border) !important;
+	color: var(--fp-text) !important;
+	border: 1px solid var(--fp-border) !important;
 	border-radius: 16px !important;
-	box-shadow: var(--tws-shadow) !important;
+	box-shadow: var(--fp-shadow) !important;
 }
 
 #help-menu {
@@ -1092,7 +1154,7 @@ h1,
 h2,
 h3,
 strong {
-	color: var(--tws-gold) !important;
+	color: var(--fp-gold) !important;
 }
 
 /* -------- HUD -------- */
@@ -1114,11 +1176,11 @@ strong {
 	pointer-events: none;
 }
 #crosshair.active {
-	color: var(--tws-gold) !important;
+	color: var(--fp-gold) !important;
 	text-shadow: 0 0 10px rgba(216, 184, 90, 0.58), 0 2px 6px rgba(0, 0, 0, 0.95) !important;
 }
 #crosshair.attached {
-	color: var(--tws-blue) !important;
+	color: var(--fp-blue) !important;
 	text-shadow: 0 0 10px rgba(103, 200, 255, 0.48), 0 2px 6px rgba(0, 0, 0, 0.95) !important;
 }
 
@@ -1139,7 +1201,7 @@ strong {
 	background: transparent !important;
 	border: 0 !important;
 	box-shadow: none !important;
-	color: var(--tws-text) !important;
+	color: var(--fp-text) !important;
 	font-size: 1.14vh !important;
 	line-height: 1.45vh !important;
 	font-weight: 700 !important;
@@ -1169,7 +1231,7 @@ strong {
 #cursor-info > div:first-child {
 	margin: 0 0 0.28vh 0 !important;
 	padding: 0 !important;
-	color: var(--tws-gold) !important;
+	color: var(--fp-gold) !important;
 	font-size: 1.02vh !important;
 	line-height: 1.12vh !important;
 	font-weight: 950 !important;
@@ -1211,7 +1273,7 @@ strong {
 	background: transparent !important;
 	border: 0 !important;
 	box-shadow: none !important;
-	color: var(--tws-text) !important;
+	color: var(--fp-text) !important;
 	font-size: 1.12vh !important;
 	line-height: 1.28vh !important;
 	font-weight: 680 !important;
@@ -1348,7 +1410,7 @@ strong {
 
 
 /* =========================================================
-   TWS Elegant UI v12 - mantém visual elegante v8 + rodapé em 2 linhas
+   ForgePed UI v12 - mantém visual elegante v8 + rodapé em 2 linhas
    ========================================================= */
 #info {
 	bottom: 3.6vh !important;
@@ -1489,8 +1551,8 @@ strong {
 
 
 /* =========================================================
-   TWS PATCH V22B - aplicado direto no style.css
-   Corrige sem depender de tws_layout_fix.css:
+   ForgePed PATCH V22B - aplicado direto no style.css
+   Corrige sem depender de forgeped_layout_fix.css:
    - painéis padronizados
    - informações abaixo do Cursor
    - rodapé menor

@@ -1,15 +1,15 @@
-# Spooner Versao TWS
+# Spooner • ForgePed Studio
 
-Esta e uma versao modificada do Spooner para RedM, distribuida como free resource pela The Wanted Sole Studio.
+Esta e uma versao modificada do Spooner para RedM, distribuida como free resource pela ForgePed Studio.
 
-A base original do projeto pertence ao `kibook/spooner`. A The Wanted Sole Studio fez ajustes, melhorias internas e adicionou funcoes para facilitar o uso dentro do servidor.
+Base original: [kibook/spooner](https://github.com/kibook/spooner). Esta edição usa o port RedM [Spooni-Development/spooni_spooner](https://github.com/Spooni-Development/spooni_spooner) e mantém as melhorias da ForgePed para localizar Peds do servidor.
 
 ## ⚠️ Importante
 
 Ao baixar pelo GitHub, a pasta pode vir com outro nome, por exemplo:
 
 ```txt
-SpoonerVersaoTWS-main
+pasta-do-download-main
 ```
 
 Antes de colocar no servidor, renomeie a pasta para:
@@ -36,17 +36,30 @@ ensure spooni_spooner
 
 | Campo          | Valor                  |
 | -------------- | ---------------------- |
-| Nome           | Spooner Versao TWS     |
+| Nome           | Spooner • ForgePed Studio     |
 | Categoria      | Free Resource          |
 | Base original  | kibook/spooner         |
-| Modificado por | The Wanted Sole Studio |
+| Modificado por | ForgePed Studio |
 | Plataforma     | RedM                   |
 | Status         | Gratuito               |
+
+## Atualização v5 — ForgePed
+
+Base RedM integrada: Spooni v5, commit [d8f3c30](https://github.com/Spooni-Development/spooni_spooner/commit/d8f3c30d4ab052f1066f19a95d0eb301eb075a9c), de 12 de agosto de 2026. Aplicamos os commits posteriores à v4, mantendo o scanner de Peds, as listas de assets e os arquivos de permissão da edição ForgePed.
+
+* Gizmo 3D integrado para mover e rotacionar entidades, com câmera orbital. Não exige outra dependência de gizmo.
+* Base de entidades em ordem de criação, ordenação por nome, seleção múltipla com Ctrl/Alt e seleção de intervalo com Shift.
+* Mover, exportar e excluir a seleção em lote, usando as permissões existentes.
+* Lista de objetos sem limite artificial de 300 itens, com busca e favoritos.
+* Correções de janela NUI, restauração da câmera do Spooner, estado congelado dos objetos e frequência da atualização de handles.
+* Interface ForgePed preta e dourada, logo oficial, títulos dos painéis e controles localizados.
+
+Os arquivos originais de dados e as configurações `Config.ServerPeds`, `Config.PedResourcePathHints` e `Config.PedScanDirectories` foram preservados. Faça backup da instalação e das bases salvas antes de atualizar.
 
 ## O que foi alterado
 
 * Script ajustado para uso em servidores RedM.
-* Interface ajustada para o padrao visual TWS.
+* Interface ajustada para o identidade visual ForgePed.
 * Nova funcao para localizar peds/metapeds carregados no servidor.
 * Suporte a peds em formatos comuns de resource, como `stream`, `data_files`, `data` e `metapeds`.
 * Suporte a pastas customizadas via `Config.PedResourcePathHints`.
@@ -160,11 +173,13 @@ O menu de database armazena as entidades criadas. Entidades spawnadas entram aut
 
 * Clique esquerdo abre a entidade no menu de propriedades.
 * Clique direito deleta a entidade.
-* `Delete All` remove todas as entidades do database.
+* Ctrl/Alt + clique alterna a seleção; Shift + clique seleciona um intervalo. Use os botões de Mover, Exportar ou Excluir para ações em lote.
+* **Excluir tudo** remove todas as entidades da base conforme as permissões existentes.
+* O botão de ordenação alterna entre ordem de criação e nome.
 
 ### Propriedades
 
-O menu de propriedades permite editar posicao, rotacao, congelamento, visibilidade, colisao, vida, invencibilidade, anexos e opcoes especificas de ped/veiculo.
+O menu de propriedades permite editar posicao, rotacao, congelamento, visibilidade, colisao, vida, invencibilidade, anexos e opcoes especificas de ped/veiculo. O botão **Gizmo 3D** abre a edição visual de posição e rotação.
 
 ### Salvar e carregar
 
@@ -192,14 +207,17 @@ Formatos suportados:
 
 Este resource e baseado no projeto original:
 
-* `kibook/spooner`
+* [kibook/spooner](https://github.com/kibook/spooner) — projeto original.
+* [Spooni-Development/spooni_spooner](https://github.com/Spooni-Development/spooni_spooner) — port RedM e atualizações v5; contribuições de StarBoyDusk e demais colaboradores.
+* [GlitchOo/gs_gizmo](https://github.com/GlitchOo/gs_gizmo) — gizmo integrado pela Spooni.
+* ForgePed Studio (Valvesitor) — personalização visual, scanner de Peds e integração desta edição.
 
-Todos os creditos da base original pertencem ao autor original.
+Todos os créditos e avisos de autoria dos componentes originais permanecem com seus respectivos autores.
 
-A The Wanted Sole Studio realizou apenas modificacoes, ajustes, organizacao e adicao de funcoes nesta versao.
+A ForgePed Studio realizou apenas modificacoes, ajustes, organizacao e adicao de funcoes nesta versao.
 
 ## Suporte
 
-Este e um resource gratuito da The Wanted Sole Studio.
+Este e um resource gratuito da ForgePed Studio.
 
-Para suporte tecnico referente a scripts da TWS, abra um ticket no Discord oficial da The Wanted Sole Studio.
+Para suporte técnico desta edição, abra um ticket no [Discord oficial da ForgePed Studio](https://discord.gg/E5y3RYgJvN).
