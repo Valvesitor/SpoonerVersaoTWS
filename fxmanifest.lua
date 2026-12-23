@@ -12,7 +12,7 @@ files {
 	'ui/*.css',
 	'ui/*.js',
 	'ui/img/*.svg',
-	'ui/img/*.png',
+	'ui/img/*.svg',
 	'ui/fonts/*.ttf',
 	'ui/gizmo/*.js',
 	'ui/gizmo/*.css',
