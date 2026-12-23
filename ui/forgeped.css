@@ -393,3 +393,49 @@ body #properties-menu #properties-model-container .value{font-size:11px!importan
 body #properties-menu #properties .property .label{font-size:11px!important;}
 body #properties-menu #properties #properties-health{height:20px!important;min-height:20px!important;}
 @media(min-height:880px){body #properties-menu #properties{gap:4px!important;}body #properties-menu #properties .labelled-input-group input{height:23px!important;min-height:23px!important;font-size:12px!important;}body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:24px!important;font-size:12px!important;}}
+
+/* Full-HD game display: larger readable text, without altering the approved
+   compact 720p layout or hiding any property behind tabs. */
+@media (min-height: 1000px) {
+ body #forgeped-brand{max-width:270px!important;padding:9px 12px!important;gap:10px!important;top:14px!important;left:14px!important;}
+ body #forgeped-brand img{width:36px!important;height:36px!important}
+ body #forgeped-brand .fp-brand-name{font-size:11px!important}
+ body #forgeped-brand .fp-brand-product{font-size:20px!important}
+ body #fp-hud-stack{top:80px!important;left:14px!important;width:230px!important;gap:7px!important;}
+ body #fp-hud-stack #cam-cursor-info,body #fp-hud-stack #info{padding:9px 11px!important;}
+ body #fp-hud-stack #cam-cursor-info>div:not(.fp-hud-label)>div,
+ body #fp-hud-stack #cam-cursor-info>div span,
+ body #fp-hud-stack #cam-cursor-info>div div:first-child span,
+ body #fp-hud-stack #info>div:not(#controls):not(.fp-hud-label),
+ body #fp-hud-stack #info>div:not(#controls) span{font-size:13px!important;line-height:1.35!important;}
+ body #fp-hud-stack #info>.fp-hud-label,body #fp-hud-stack #cam-cursor-info>.fp-hud-label{font-size:12px!important;}
+ body .menu,body :is(#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu{width:clamp(380px,21vw,450px)!important;padding:12px!important;right:14px!important;max-height:calc(100vh - 132px)!important;}
+ body .menu::before{font-size:20px!important;line-height:1.25!important;}
+ body .menu .search input,body .menu .search button{height:36px!important;font-size:14px!important;}
+ body .menu .list .object{font-size:14px!important;line-height:21px!important;min-height:31px!important;padding:5px 8px!important;}
+ body .menu button:not(.fp-spawn-card),body :is(#ped-options-menu,#vehicle-options-menu,#lights-options-menu,#attachment-options-menu,#config-flags-menu).menu :is(button,input:not([type=checkbox]),select){min-height:30px!important;font-size:14px!important;}
+ body #object-database.menu{width:clamp(380px,21vw,430px)!important;}
+ body #object-database-stats .object-database-stat{font-size:13px!important;}
+ body #object-database-stats .object-database-stat span{font-size:15px!important;}
+ body .fp-section-label{font-size:12px!important}
+ body .fp-section-label span{font-size:11px!important}
+ body #object-database-selection-count{font-size:13px!important;}
+ body #spawn-menu{width:clamp(340px,19vw,400px)!important;}
+ body #spawn-menu button.fp-spawn-card{height:80px!important;padding:10px!important;}
+ body #spawn-menu .fp-card-title{font-size:15px!important;}
+ body #spawn-menu .fp-spawn-card small{font-size:12px!important;}
+ body #properties-menu.menu{width:clamp(370px,20vw,420px)!important;top:16px!important;right:14px!important;max-height:calc(100vh - 96px)!important;padding:9px!important;gap:4px!important;}
+ body #properties-menu-entity .label,body #properties-menu-entity .value{font-size:14px!important;line-height:1.25!important;}
+ body #properties-menu #properties{max-height:calc(100vh - 170px)!important;gap:4px!important;}
+ body #properties-menu #properties #properties-model-container .value{font-size:14px!important;}
+ body #properties-menu #properties .property .label{font-size:14px!important;}
+ body #properties-menu #properties .labelled-input-group .labelled-input{grid-template-columns:64px minmax(0,1fr)!important;}
+ body #properties-menu #properties .labelled-input-group .labelled-input .input-label{font-size:12px!important;}
+ body #properties-menu #properties .labelled-input-group input{height:26px!important;min-height:26px!important;font:600 14px/1.2 Consolas,monospace!important;}
+ body #properties-menu #properties>.property button:not(.copy-button),body #properties-menu #properties-menu-close-btn{min-height:28px!important;font:650 14px/1.2 "Segoe UI",Arial,sans-serif!important;padding:4px 6px!important;}
+ body #properties-menu #properties #properties-health{height:28px!important;min-height:28px!important;font-size:14px!important;}
+ body #properties-menu #properties .fp-copy-inline button.copy-button,body #properties-menu #properties #copy-model-name{height:24px!important;min-height:24px!important;width:29px!important;min-width:29px!important;}
+ body #hud #controls{padding:7px 9px!important;bottom:12px!important;}
+ body #hud #controls .control-and-help>.fp-key,body #hud #controls .control-and-help>.control-help{font-size:14px!important;}
+ body #hud #controls .control-and-help>.fp-key{padding:4px 6px!important;min-height:25px!important;}
+}
